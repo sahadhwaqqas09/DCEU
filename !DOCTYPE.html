@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCEU — The Extended Universe, In Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#08090d;
+    --steel:#141a2e;
+    --steel-2:#1c2541;
+    --cyan:#27e1ff;
+    --gold:#f4b942;
+    --bone:#e9ebf2;
+    --bone-dim:#9aa1b5;
+    --line:rgba(233,235,242,0.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--cyan);color:var(--void);}
+ 
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+ 
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 6vw;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(180deg, rgba(8,9,13,.85), rgba(8,9,13,0));
+  }
+  .brand{
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:.12em;
+    font-size:22px;
+    color:var(--bone);
+  }
+  .brand span{color:var(--cyan);}
+  nav.links{display:flex;gap:32px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-dim);}
+  nav.links a{color:inherit;text-decoration:none;transition:color .25s;}
+  nav.links a:hover{color:var(--cyan);}
+ 
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    perspective:1400px;
+    padding:140px 6vw 80px;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(39,225,255,.10), transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(244,185,66,.06), transparent 50%),
+      var(--void);
+  }
+  .hero-grid{
+    width:min(1180px,100%);
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--cyan);}
+  h1.title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(54px,8vw,104px);
+    line-height:.92;
+    letter-spacing:.01em;
+    color:var(--bone);
+  }
+  h1.title em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--cyan),#7df9ff 40%, var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lede{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:17px;
+    line-height:1.7;
+    color:var(--bone-dim);
+  }
+  .hero .cta-row{
+    margin-top:36px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+  }
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.03em;
+    padding:14px 26px;
+    border-radius:3px;
+    border:1px solid var(--cyan);
+    color:var(--void);
+    background:var(--cyan);
+    text-decoration:none;
+    transition:transform .25s, box-shadow .25s;
+    box-shadow:0 0 0 0 rgba(39,225,255,.5);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(39,225,255,.35);}
+  .btn.ghost{
+    background:transparent;color:var(--bone);border-color:var(--line);
+  }
+  .btn.ghost:hover{border-color:var(--bone);box-shadow:none;}
+ 
+  /* 3D rotating emblem */
+  .emblem-wrap{
+    display:flex;justify-content:center;align-items:center;
+    perspective:1000px;
+  }
+  .emblem{
+    width:300px;height:300px;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:spin 16s linear infinite;
+  }
+  @keyframes spin{
+    from{transform:rotateY(0deg) rotateX(8deg);}
+    to{transform:rotateY(360deg) rotateX(8deg);}
+  }
+  .ring{
+    position:absolute;inset:0;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+  }
+  .ring.r1{transform:rotateY(0deg) translateZ(0);border-color:rgba(39,225,255,.5);}
+  .ring.r2{transform:rotateY(60deg);}
+  .ring.r3{transform:rotateY(120deg);}
+  .core{
+    position:absolute;
+    inset:60px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(39,225,255,.5), transparent 60%),
+      linear-gradient(145deg, var(--steel-2), var(--void));
+    border:1px solid rgba(244,185,66,.45);
+    box-shadow:
+      0 0 60px rgba(39,225,255,.25),
+      inset 0 0 40px rgba(0,0,0,.6);
+    transform:translateZ(40px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .core span{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:54px;
+    letter-spacing:.1em;
+    color:var(--bone);
+    text-shadow:0 0 18px rgba(39,225,255,.6);
+  }
+  .shard{
+    position:absolute;width:14px;height:14px;
+    background:var(--gold);
+    box-shadow:0 0 12px var(--gold);
+    border-radius:2px;
+  }
+  .shard.s1{top:6%;left:48%;transform:translateZ(90px) rotate(45deg);}
+  .shard.s2{top:50%;left:0%;transform:translateZ(70px) rotate(45deg);}
+  .shard.s3{top:50%;right:0%;transform:translateZ(70px) rotate(45deg);}
+  .shard.s4{bottom:6%;left:48%;transform:translateZ(90px) rotate(45deg);}
+ 
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--bone-dim);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+  }
+  .scroll-cue .bar{width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);animation:drop 1.6s ease-in-out infinite;}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+ 
+  /* ================= SECTION SHELL ================= */
+  section{padding:120px 6vw;position:relative;}
+  .section-head{max-width:680px;margin:0 auto 64px;text-align:left;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(36px,5vw,58px);
+    line-height:1;
+    color:var(--bone);
+  }
+  .section-head p{margin-top:16px;color:var(--bone-dim);font-size:16px;line-height:1.7;max-width:58ch;}
+ 
+  /* ================= INTRO ================= */
+  .intro{background:var(--void);}
+  .intro-grid{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .intro-card{
+    background:var(--void);
+    padding:36px 30px;
+  }
+  .intro-card .num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--cyan);font-size:12px;letter-spacing:.2em;
+  }
+  .intro-card h3{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:26px;letter-spacing:.02em;margin:14px 0 12px;
+  }
+  .intro-card p{color:var(--bone-dim);font-size:14.5px;line-height:1.7;}
+ 
+  /* ================= TIMELINE / FILMS ================= */
+  .timeline-section{background:linear-gradient(180deg, var(--void), #0a0c13 40%, var(--void));}
+  .spine{
+    max-width:1180px;margin:0 auto;
+    position:relative;
+  }
+  .spine::before{
+    content:'';position:absolute;left:120px;top:0;bottom:0;width:1px;
+    background:linear-gradient(var(--line), var(--cyan) 4%, var(--line) 96%, transparent);
+  }
+  .film-row{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:0 36px;
+    position:relative;
+    margin-bottom:64px;
+    perspective:1200px;
+  }
+  .film-row .year-mark{
+    text-align:right;
+    padding-right:30px;
+    position:relative;
+  }
+  .film-row .year-mark .yr{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:30px;
+    color:var(--bone-dim);
+    transition:color .3s;
+  }
+  .film-row:hover .year-mark .yr{color:var(--cyan);}
+  .year-mark .dot{
+    position:absolute;right:-5px;top:8px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--void);border:2px solid var(--bone-dim);
+    transition:.3s;
+  }
+  .film-row:hover .year-mark .dot{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+ 
+  .film-card{
+    background:linear-gradient(160deg, var(--steel), var(--steel-2));
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:30px 32px;
+    transform-style:preserve-3d;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
+    will-change:transform;
+    position:relative;
+    overflow:hidden;
+  }
+  .film-card::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(120deg, rgba(39,225,255,.08), transparent 40%);
+    opacity:0;transition:opacity .3s;
+  }
+  .film-card:hover::after{opacity:1;}
+  .film-card:hover{
+    border-color:rgba(39,225,255,.4);
+    box-shadow:0 24px 50px -16px rgba(0,0,0,.6), 0 0 0 1px rgba(39,225,255,.15);
+  }
+  .film-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+  .film-card h3{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:30px;letter-spacing:.01em;color:var(--bone);
+  }
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 10px;border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--bone-dim);
+    white-space:nowrap;
+  }
+  .chip.phase{border-color:rgba(244,185,66,.4);color:var(--gold);}
+  .film-card p.desc{margin-top:14px;color:var(--bone-dim);font-size:14.5px;line-height:1.7;max-width:62ch;}
+  .meta-row{
+    margin-top:18px;
+    display:flex;gap:22px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--bone-dim);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .meta-row b{color:var(--bone);font-family:'Inter',sans-serif;font-weight:600;}
+  .extra-toggle{
+    margin-top:18px;
+    background:none;border:none;
+    color:var(--cyan);
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13px;
+    cursor:pointer;display:flex;align-items:center;gap:6px;
+    padding:0;
+  }
+  .extra-toggle svg{transition:transform .25s;width:12px;height:12px;}
+  .extra-toggle.open svg{transform:rotate(180deg);}
+  .extra-panel{
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .extra-panel-inner{
+    padding-top:16px;margin-top:14px;border-top:1px dashed var(--line);
+    font-size:14px;color:var(--bone-dim);line-height:1.75;
+  }
+  .extra-panel-inner b{color:var(--bone);}
+ 
+  /* ================= LEGEND / PHASES ================= */
+  .legend{
+    max-width:1180px;margin:0 auto 60px;
+    display:flex;gap:28px;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--bone-dim);
+  }
+  .legend span{display:flex;align-items:center;gap:8px;}
+  .legend i{width:8px;height:8px;border-radius:2px;display:inline-block;}
+ 
+  /* ================= TRIVIA / EXTRA ================= */
+  .trivia{background:var(--void);}
+  .trivia-grid{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
+  }
+  .trivia-card{
+    border:1px solid var(--line);
+    border-radius:8px;padding:28px;
+    background:linear-gradient(160deg, rgba(28,37,65,.4), rgba(8,9,13,.4));
+  }
+  .trivia-card h4{
+    font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);letter-spacing:.02em;margin-bottom:10px;
+  }
+  .trivia-card p{color:var(--bone-dim);font-size:14.5px;line-height:1.75;}
+ 
+  footer{
+    padding:60px 6vw 40px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  footer .brand{font-size:16px;}
+  footer p{color:var(--bone-dim);font-size:12.5px;font-family:'JetBrains Mono',monospace;}
+ 
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .emblem-wrap{order:-1;margin-bottom:20px;}
+    .emblem{width:220px;height:220px;}
+    .core{inset:44px;}
+    .core span{font-size:38px;}
+    .intro-grid{grid-template-columns:1fr;}
+    .spine::before{left:60px;}
+    .film-row{grid-template-columns:60px 1fr;}
+    .film-row .year-mark .yr{font-size:20px;}
+    .trivia-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .emblem{animation:none;}
+    .scroll-cue .bar{animation:none;}
+  }
+</style>
+</head>
+<body>
+ 
+<div class="noise"></div>
+ 
+<header class="nav">
+  <div class="brand">DC<span>EU</span> ARCHIVE</div>
+  <nav class="links">
+    <a href="#intro">Intro</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#trivia">Extra Info</a>
+  </nav>
+</header>
+ 
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">2013 — 2023 · A SHARED UNIVERSE</div>
+      <h1 class="title">ONE WORLD.<br><em>MANY GODS.</em></h1>
+      <p class="lede">A decade-long string of films built around Superman, Batman, Wonder Woman and the Justice League — never quite as unified as its rival, but stranger, darker, and more ambitious for it. Here's everything you need to watch it in order, and everything worth knowing before you do.</p>
+      <div class="cta-row">
+        <a href="#timeline" class="btn">View the timeline ↓</a>
+        <a href="#intro" class="btn ghost">New here? Start here</a>
+      </div>
+    </div>
+    <div class="emblem-wrap">
+      <div class="emblem">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="shard s1"></div>
+        <div class="shard s2"></div>
+        <div class="shard s3"></div>
+        <div class="shard s4"></div>
+        <div class="core"><span>DCEU</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><div class="bar"></div></div>
+</section>
+ 
+<!-- ================= INTRO ================= -->
+<section class="intro" id="intro">
+  <div class="section-head">
+    <div class="eyebrow">For first-timers</div>
+    <h2>What even is the DCEU?</h2>
+    <p>The DC Extended Universe was Warner Bros.' attempt to do for Superman, Batman and Wonder Woman what Marvel did for the Avengers: connect their solo stories into one continuity that builds toward team-ups. It ran for roughly a decade before being formally retired and rebooted as "DC Studios" in 2025.</p>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-card">
+      <div class="num">01</div>
+      <h3>It's a tone, not a formula</h3>
+      <p>Unlike the brighter, quippier Marvel house style, the DCEU leaned mythic and operatic early on — gods, trauma, and consequence — under director Zack Snyder, before later films loosened up into more comedic territory (Shazam!, Aquaman).</p>
+    </div>
+    <div class="intro-card">
+      <div class="num">02</div>
+      <h3>You don't need homework</h3>
+      <p>Most entries work as standalone films. The interconnected core is really just Man of Steel → Batman v Superman → Justice League, with everything else orbiting it loosely. Jump in anywhere and backfill later.</p>
+    </div>
+    <div class="intro-card">
+      <div class="num">03</div>
+      <h3>Two timelines exist</h3>
+      <p>Because of a notorious behind-the-scenes shake-up, there are two versions of Justice League: the 2017 theatrical cut and Zack Snyder's 2021 director's cut, "Zack Snyder's Justice League." They tell meaningfully different stories — both are listed below.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ================= TIMELINE ================= -->
+<section class="timeline-section" id="timeline">
+  <div class="section-head">
+    <div class="eyebrow">Watch order · by release year</div>
+    <h2>The films, in order</h2>
+    <p>Hover or tap any entry to tilt the card and reveal extra production notes. Release order below also matches the most commonly recommended viewing order for newcomers.</p>
+  </div>
+ 
+  <div class="legend">
+    <span><i style="background:var(--cyan)"></i> Core Trinity arc</span>
+    <span><i style="background:var(--gold)"></i> Phase-defining team-up</span>
+    <span><i style="background:var(--bone-dim)"></i> Standalone / spin-off</span>
+  </div>
+ 
+  <div class="spine" id="spine"></div>
+</section>
+ 
+<!-- ================= TRIVIA ================= -->
+<section class="trivia" id="trivia">
+  <div class="section-head">
+    <div class="eyebrow">Beyond the watch list</div>
+    <h2>Extra info worth knowing</h2>
+    <p>A few details that explain why this universe looks the way it does, and why people argue about it so much.</p>
+  </div>
+  <div class="trivia-grid">
+    <div class="trivia-card">
+      <h4>It officially ended in 2023</h4>
+      <p>Aquaman and the Lost Kingdom (Dec 2023) was billed as the franchise's farewell. James Gunn and Peter Safran now run "DC Studios," a fresh continuity (the DCU) kicked off by Superman (2025) — none of the older films are canon to it.</p>
+    </div>
+    <div class="trivia-card">
+      <h4>Not every DC movie counts</h4>
+      <p>Joker (2019) and Joker: Folie à Deux (2024) exist in their own self-contained continuity, not the DCEU. The Batman (2022) with Robert Pattinson is its own separate universe too — three different "DC movie worlds" coexisted at once.</p>
+    </div>
+    <div class="trivia-card">
+      <h4>The Snyder Cut was crowdfunded by fandom</h4>
+      <p>After Zack Snyder left Justice League mid-production for personal reasons and Joss Whedon reshot large portions, a years-long fan campaign (#ReleaseTheSnyderCut) convinced HBO Max to fund and release his original 4-hour version in 2021.</p>
+    </div>
+    <div class="trivia-card">
+      <h4>Suicide Squad got a do-over</h4>
+      <p>David Ayer's Suicide Squad (2016) was critically mauled; James Gunn was brought in to make a semi-reboot, The Suicide Squad (2021), with mostly the same cast playing tonally different versions of the same characters.</p>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="brand">DC<span>EU</span> ARCHIVE</div>
+  <p>FAN-MADE REFERENCE · NOT AFFILIATED WITH WARNER BROS. OR DC ENTERTAINMENT</p>
+</footer>
+ 
+<script>
+const films = [
+  {
+    year:"2013", title:"Man of Steel", phase:"trinity",
+    chip:"Origin",
+    desc:"Superman's origin, reframed as a grounded sci-fi disaster epic. Establishes Krypton, Kansas, and the moral weight Clark carries for the rest of the saga.",
+    director:"Zack Snyder", runtime:"143 min", lead:"Henry Cavill",
+    extra:"Kicked off the DCEU by design — Warner Bros. greenlit a shared universe almost immediately after this film's box office success, fast-tracking Batman v Superman."
+  },
+  {
+    year:"2016", title:"Batman v Superman: Dawn of Justice", phase:"trinity",
+    chip:"Crossover",
+    desc:"Bruce Wayne and Clark Kent are pushed into conflict by Lex Luthor, while the first hints of a larger team (and a new threat) surface.",
+    director:"Zack Snyder", runtime:"151 / 183 min (Ultimate Edition)", lead:"Ben Affleck, Henry Cavill",
+    extra:"Two cuts exist: the theatrical release and the longer 'Ultimate Edition,' which restores ~30 minutes and is generally considered the better-paced version."
+  },
+  {
+    year:"2016", title:"Suicide Squad", phase:"standalone",
+    chip:"Team-up",
+    desc:"A black-ops team of imprisoned supervillains is sent on a deniable mission in exchange for reduced sentences.",
+    director:"David Ayer", runtime:"123 min", lead:"Margot Robbie, Will Smith",
+    extra:"Heavily reshot after a divisive marketing test screening; a very different, better-received version of the same premise arrived in 2021 (see below)."
+  },
+  {
+    year:"2017", title:"Wonder Woman", phase:"standalone",
+    chip:"Origin",
+    desc:"Diana leaves the hidden island of Themyscira to fight in World War I and discover her place in the human world.",
+    director:"Patty Jenkins", runtime:"141 min", lead:"Gal Gadot",
+    extra:"The highest-grossing and most critically acclaimed solo film of the franchise, and the first major studio superhero film directed by a woman."
+  },
+  {
+    year:"2017", title:"Justice League", phase:"team",
+    chip:"Theatrical Cut",
+    desc:"Batman and Wonder Woman assemble Flash, Aquaman and Cyborg to stop Steppenwolf from claiming Earth's Mother Boxes.",
+    director:"Zack Snyder & Joss Whedon", runtime:"120 min", lead:"Ben Affleck, Gal Gadot, Henry Cavill",
+    extra:"Snyder departed during post-production; Whedon oversaw extensive reshoots and a lighter tone. Widely seen as the franchise's lowest point on release."
+  },
+  {
+    year:"2018", title:"Aquaman", phase:"standalone",
+    chip:"Origin",
+    desc:"Arthur Curry embraces his destiny as the rightful ruler of the underwater kingdom of Atlantis.",
+    director:"James Wan", runtime:"143 min", lead:"Jason Momoa",
+    extra:"A maximalist, candy-colored swing in tone from the Snyder era, and a massive commercial hit — over $1.1B worldwide."
+  },
+  {
+    year:"2019", title:"Shazam!", phase:"standalone",
+    chip:"Origin",
+    desc:"Foster kid Billy Batson can transform into an adult superhero by saying one magic word, and has to figure out what kind of hero he wants to be.",
+    director:"David F. Sandberg", runtime:"132 min", lead:"Zachary Levi",
+    extra:"A deliberate tonal pivot toward family-friendly comedy, signaling the studio's broader move away from Snyder-style grimness."
+  },
+  {
+    year:"2020", title:"Birds of Prey", phase:"standalone",
+    chip:"Spin-off",
+    desc:"Harley Quinn, freshly split from the Joker, teams up with a ragtag group of women to protect a young pickpocket from a vicious crime lord.",
+    director:"Cathy Yan", runtime:"109 min", lead:"Margot Robbie",
+    extra:"Full title is 'Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn).' Praised for its style and stunt work, underperformed at the box office."
+  },
+  {
+    year:"2021", title:"Zack Snyder's Justice League", phase:"team",
+    chip:"Director's Cut",
+    desc:"Snyder's original four-hour vision of the team-up, with a different villain hierarchy, restored character arcs, and a far darker tone than the 2017 cut.",
+    director:"Zack Snyder", runtime:"242 min", lead:"Ben Affleck, Gal Gadot, Henry Cavill",
+    extra:"Released on HBO Max after a multi-year fan campaign. Considered by most fans and critics the definitive version of the story."
+  },
+  {
+    year:"2021", title:"The Suicide Squad", phase:"standalone",
+    chip:"Semi-Reboot",
+    desc:"A new (and more expendable) batch of prisoners is dropped onto the island nation of Corto Maltese on a black-ops mission gone sideways.",
+    director:"James Gunn", runtime:"132 min", lead:"Margot Robbie, Idris Elba, John Cena",
+    extra:"Not a direct sequel to 2016's Suicide Squad — more a tonal do-over with overlapping cast. Gunn's work here led directly to him later co-running DC Studios."
+  },
+  {
+    year:"2022", title:"Black Adam", phase:"standalone",
+    chip:"Origin",
+    desc:"An antihero with godlike powers is freed from his ancient tomb after 5,000 years, clashing with the Justice Society over what justice should look like.",
+    director:"Jaume Collet-Serra", runtime:"125 min", lead:"Dwayne Johnson",
+    extra:"Introduces the Justice Society of America to the franchise; its mid-credits Superman cameo became moot once the DCEU was wound down shortly after."
+  },
+  {
+    year:"2023", title:"Shazam! Fury of the Gods", phase:"standalone",
+    chip:"Sequel",
+    desc:"Billy and his foster siblings, all now sharing his powers, face the vengeful daughters of Atlas.",
+    director:"David F. Sandberg", runtime:"130 min", lead:"Zachary Levi",
+    extra:"Released after the DCEU's wind-down was already publicly announced, contributing to its disappointing box office performance."
+  },
+  {
+    year:"2023", title:"The Flash", phase:"standalone",
+    chip:"Multiverse",
+    desc:"Barry Allen uses his speed to alter the past, accidentally fracturing reality and colliding with alternate versions of Batman and a forgotten Supergirl.",
+    director:"Andy Muschietti", runtime:"144 min", lead:"Ezra Miller",
+    extra:"Functions as a soft series finale — its multiversal premise was used to narratively 'close the book' on the old continuity before the DCU reboot."
+  },
+  {
+    year:"2023", title:"Blue Beetle", phase:"standalone",
+    chip:"Origin",
+    desc:"Recent college grad Jaime Reyes is chosen to permanently host an alien biotech relic that grants him a suit of armor with great power.",
+    director:"Ángel Manuel Soto", runtime:"127 min", lead:"Xolo Maridueña",
+    extra:"The first Latino-led DC film, and arguably the last 'true' DCEU release before the franchise's formal closeout."
+  },
+  {
+    year:"2023", title:"Aquaman and the Lost Kingdom", phase:"standalone",
+    chip:"Finale",
+    desc:"Arthur Curry teams up with his imprisoned half-brother Orm to stop a vengeful warlord wielding the power of a long-lost black trident.",
+    director:"James Wan", runtime:"124 min", lead:"Jason Momoa",
+    extra:"Officially marketed as the DCEU's closing chapter, released the same month James Gunn's all-new DCU plans were already public."
+  },
+];
+ 
+const phaseColor = { trinity:"var(--cyan)", team:"var(--gold)", standalone:"var(--bone-dim)" };
+const phaseLabel = { trinity:"Core Trinity", team:"Team-up", standalone:"Standalone" };
+ 
+const spine = document.getElementById('spine');
+films.forEach((f, i) => {
+  const row = document.createElement('div');
+  row.className = 'film-row';
+  row.innerHTML = `
+    <div class="year-mark"><div class="dot"></div><div class="yr">${f.year}</div></div>
+    <div class="film-card" data-idx="${i}">
+      <div class="film-top">
+        <h3>${f.title}</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="chip" style="border-color:${phaseColor[f.phase]}55;color:${phaseColor[f.phase]}">${phaseLabel[f.phase]}</span>
+          <span class="chip phase">${f.chip}</span>
+        </div>
+      </div>
+      <p class="desc">${f.desc}</p>
+      <div class="meta-row">
+        <span><b>Director:</b> ${f.director}</span>
+        <span><b>Runtime:</b> ${f.runtime}</span>
+        <span><b>Starring:</b> ${f.lead}</span>
+      </div>
+      <button class="extra-toggle">
+        Extra info
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="extra-panel">
+        <div class="extra-panel-inner">${f.extra}</div>
+      </div>
+    </div>
+  `;
+  spine.appendChild(row);
+});
+ 
+// tilt interaction
+document.querySelectorAll('.film-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(6px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateY(0) rotateX(0) translateZ(0)';
+  });
+ 
+  const btn = card.querySelector('.extra-toggle');
+  const panel = card.querySelector('.extra-panel');
+  btn.addEventListener('click', () => {
+    const open = btn.classList.toggle('open');
+    panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+  });
+});
+</script>
+ 
+</body>
+</html>
+ 
